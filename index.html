@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>R.M Mebel — кровати и диваны на заказ в Астане</title>
+<meta name="description" content="Мягкая мебель на заказ от собственного производства в Астане: кровати, диваны-кровати, детские модели. Рассрочка 0•0•12, бесплатная доставка.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='8'%20fill='%23131110'/%3E%3Cpath%20d='M16%206l3%207h7l-5%204%202%207-7-4-7%204%202-7-5-4h7z'%20fill='none'%20stroke='%23c9a35c'%20stroke-width='1.6'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#131110;
+  --panel:#1c1916;
+  --panel-2:#231f1b;
+  --text:#ede6d8;
+  --muted:#a99f8e;
+  --gold:#c9a35c;
+  --gold-soft:rgba(201,163,92,.30);
+  --gold-glow:rgba(201,163,92,.18);
+  --line:rgba(201,163,92,.16);
+  --shadow:0 18px 50px rgba(0,0,0,.55);
+  --radius:18px;
+  --max:1180px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{font-family:system-ui,'Segoe UI',Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:Georgia,'Times New Roman',serif;font-weight:700;line-height:1.15;color:var(--text)}
+a{color:inherit;text-decoration:none}
+svg{display:block;max-width:100%}
+img{max-width:100%;display:block}
+.container{max-width:var(--max);margin:0 auto;padding:0 20px}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:600;font-size:15px;font-family:inherit;border:1.5px solid transparent;cursor:pointer;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease,opacity .2s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-primary{background:var(--gold);color:#131110;border-color:var(--gold)}
+.btn-primary:hover{background:#d9b572;box-shadow:0 8px 24px rgba(201,163,92,.25)}
+.btn-outline{background:transparent;color:var(--gold);border-color:var(--gold-soft)}
+.btn-outline:hover{border-color:var(--gold);background:var(--gold-glow)}
+.btn-wa{background:#25D366;color:#fff;border-color:#25D366}
+.btn-wa:hover{background:#1fbe5a}
+.btn-sm{padding:9px 16px;font-size:14px}
+.btn-block{width:100%}
+
+/* ---------- Overline ---------- */
+.overline{display:block;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+
+/* ---------- Sections ---------- */
+.section{padding:84px 0;position:relative}
+.section-title{font-size:clamp(28px,4vw,40px);margin-bottom:14px}
+.section-sub{color:var(--muted);font-size:16px;max-width:640px;margin-bottom:38px}
+
+/* ---------- Reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- Header ---------- */
+.header{position:sticky;top:0;z-index:50;background:rgba(19,17,16,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--gold-soft)}
+.header-inner{display:flex;align-items:center;justify-content:space-between;height:74px;gap:16px}
+.header-actions{display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Georgia,'Times New Roman',serif;font-size:21px;font-weight:700;color:var(--text);letter-spacing:.02em}
+.logo-mark{width:26px;height:26px;color:var(--gold);flex-shrink:0}
+.nav{display:flex;align-items:center;gap:22px}
+.nav a{font-size:14px;color:var(--muted);transition:color .2s ease}
+.nav a:hover{color:var(--gold)}
+
+.cart-btn{position:relative;display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:none;border-radius:50%;background:transparent;color:var(--gold);cursor:pointer;transition:background .2s ease}
+.cart-btn:hover{background:var(--gold-glow)}
+.cart-btn svg{width:24px;height:24px}
+.cart-btn .count{position:absolute;top:2px;right:0;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--gold);color:#131110;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1;transition:opacity .2s ease}
+.cart-btn .count.empty{opacity:0}
+
+.burger{display:none;background:none;border:none;cursor:pointer;padding:8px}
+.burger span{display:block;width:24px;height:1.5px;background:var(--text);margin:5px 0;transition:transform .2s,opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+
+.mobile-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .3s ease;z-index:60}
+.mobile-overlay.open{opacity:1;pointer-events:auto}
+.mobile-panel{position:fixed;top:0;right:0;width:82%;max-width:320px;height:100%;background:var(--panel);border-left:1px solid var(--gold-soft);transform:translateX(100%);transition:transform .3s ease;z-index:70;padding:28px 22px;display:flex;flex-direction:column;gap:4px;overflow-y:auto}
+.mobile-panel.open{transform:translateX(0)}
+.mobile-panel a{color:var(--text);font-size:17px;padding:12px 0;border-bottom:1px solid var(--line);font-family:Georgia,serif}
+.mobile-panel .btn{margin-top:14px;border-bottom:none;justify-content:center}
+
+@media(max-width:820px){
+  .nav{display:none}
+  .burger{display:block}
+  .header-actions .btn-wa{display:none}
+}
+
+/* ---------- Hero ---------- */
+.hero{padding:76px 0 84px;background:radial-gradient(1200px 460px at 78% 0%,rgba(201,163,92,.10),transparent 60%)}
+.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(30px,4.4vw,50px);margin-top:2px}
+.hero p{color:var(--muted);font-size:17px;margin:18px 0 26px;max-width:56ch}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
+.badge{font-size:12.5px;color:var(--gold);border:1px solid var(--gold-soft);background:var(--gold-glow);padding:7px 14px;border-radius:999px}
+.hero-ill svg{border-radius:var(--radius);border:1px solid var(--gold-soft);box-shadow:var(--shadow)}
+@media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:32px}.hero-ill{max-width:520px}}
+
+/* ---------- Tabs ---------- */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:32px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.tab{background:none;border:none;cursor:pointer;padding:10px 16px;font-size:15px;color:var(--muted);position:relative;transition:color .2s;font-family:inherit}
+.tab::after{content:'';position:absolute;left:16px;right:16px;bottom:-5px;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s ease}
+.tab.active{color:var(--gold)}
+.tab.active::after{transform:scaleX(1)}
+.tab:hover{color:var(--text)}
+
+/* ---------- Catalog grid / cards ---------- */
+.catalog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+@media(max-width:980px){.catalog-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.catalog-grid{grid-template-columns:1fr}}
+.catalog-card{background:var(--panel);border:1px solid var(--gold-soft);border-radius:var(--radius);overflow:hidden;transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;display:flex;flex-direction:column}
+.catalog-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.45),0 0 0 1px var(--gold-soft);border-color:var(--gold)}
+.catalog-card-img{aspect-ratio:4/3;background:linear-gradient(135deg,#1c1916,#0e0c0b);display:flex;align-items:center;justify-content:center;padding:16px;border-bottom:1px solid var(--line)}
+.catalog-card-img svg{width:80%;height:auto}
+.catalog-card-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.catalog-card-body h3{font-size:19px;color:var(--text);margin:0}
+.catalog-card-specs{list-style:none;display:flex;flex-direction:column;gap:4px}
+.catalog-card-specs li{font-size:14px;color:var(--muted);padding-left:14px;position:relative}
+.catalog-card-specs li::before{content:'—';position:absolute;left:0;color:var(--gold);font-size:12px}
+.catalog-card-body .btn{margin-top:auto}
+
+/* ---------- Advantages ---------- */
+.adv-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:900px){.adv-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.adv-grid{grid-template-columns:1fr}}
+.adv{background:var(--panel);border:1px solid var(--gold-soft);border-radius:var(--radius);padding:24px;transition:transform .25s ease,border-color .25s ease}
+.adv:hover{transform:translateY(-3px);border-color:var(--gold)}
+.adv svg{width:30px;height:30px;color:var(--gold);margin-bottom:14px}
+.adv h3{font-size:17px;margin-bottom:6px}
+.adv p{font-size:14px;color:var(--muted)}
+
+/* ---------- Process ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+.step{background:var(--panel);border:1px solid var(--gold-soft);border-radius:var(--radius);padding:26px 22px;position:relative}
+.step-num{font-family:Georgia,serif;font-size:46px;font-weight:700;color:var(--gold);line-height:1;margin-bottom:12px;opacity:.9}
+.step h3{font-size:17px;margin-bottom:6px}
+.step p{font-size:14px;color:var(--muted)}
+
+/* ---------- Instagram ---------- */
+.ig-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:560px){.ig-grid{grid-template-columns:repeat(2,1fr)}}
+.ig-tile{background:var(--panel);border:1px solid var(--gold-soft);border-radius:14px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;padding:18px;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.ig-tile:hover{transform:translateY(-3px);border-color:var(--gold);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.ig-tile svg{width:46%;height:auto;color:var(--gold)}
+.ig-cta{margin-top:30px}
+
+/* ---------- FAQ ---------- */
+.faq{border-top:1px solid var(--gold-soft)}
+.faq-item{border-bottom:1px solid var(--gold-soft)}
+.faq-q{width:100%;background:none;border:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 4px;font-size:17px;font-family:Georgia,serif;color:var(--text);text-align:left;transition:color .2s}
+.faq-q:hover{color:var(--gold)}
+.faq-q span{color:var(--gold);font-size:22px;font-weight:400;transition:transform .25s ease;flex-shrink:0}
+.faq-item.open .faq-q span{transform:rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;color:var(--muted);font-size:15px;padding:0 4px}
+.faq-item.open .faq-a{max-height:260px;padding:0 4px 20px}
+
+/* ---------- Contacts ---------- */
+.contacts-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+@media(max-width:760px){.contacts-grid{grid-template-columns:1fr}}
+.contact-card{background:var(--panel);border:1px solid var(--gold-soft);border-radius:var(--radius);padding:28px}
+.contact-card h3{margin-bottom:16px}
+.contact-row{font-size:15px;color:var(--muted);padding:8px 0;border-bottom:1px solid var(--line);display:flex;gap:8px;flex-wrap:wrap}
+.contact-row:last-child{border-bottom:none}
+.contact-row a{color:var(--gold);transition:color .2s}
+.contact-row a:hover{color:var(--text)}
+.map-placeholder{background:linear-gradient(135deg,#1c1916,#0e0c0b);border:1px solid var(--gold-soft);border-radius:var(--radius);min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;position:relative;overflow:hidden;color:var(--muted);font-size:14px}
+.map-placeholder svg{color:var(--gold)}
+
+/* ---------- Footer ---------- */
+.footer{border-top:1px solid var(--gold-soft);padding:40px 0 28px;background:var(--panel)}
+.footer-grid{display:grid;grid-template-columns:auto 1fr auto;gap:24px;align-items:center}
+@media(max-width:760px){.footer-grid{grid-template-columns:1fr;text-align:center}.footer-links{justify-content:center}}
+.footer-links{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.footer-links a{font-size:14px;color:var(--muted);transition:color .2s}
+.footer-links a:hover{color:var(--gold)}
+.footer .logo{font-size:18px}
+.footer-copy{font-size:14px;color:var(--muted)}
+
+/* ---------- Floating WA ---------- */
+.fab{position:fixed;right:22px;bottom:22px;width:60px;height:60px;border-radius:50%;background:var(--gold);color:#131110;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(0,0,0,.45);z-index:40;transition:transform .2s ease}
+.fab:hover{transform:scale(1.08)}
+.fab svg{width:30px;height:30px}
+.fab::before{content:'';position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--gold);opacity:.5;animation:pulse 2.2s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.9);opacity:.6}100%{transform:scale(1.35);opacity:0}}
+@media(max-width:480px){.fab{right:16px;bottom:16px;width:54px;height:54px}.fab svg{width:26px;height:26px}}
+
+/* ---------- Cart ---------- */
+.cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:flex-end;justify-content:center;padding:16px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .25s ease,visibility .25s ease;z-index:200;overflow-y:auto}
+.cart-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+.cart-modal{position:relative;background:var(--bg);border:1px solid var(--gold-soft);border-radius:var(--radius);width:100%;max-width:560px;max-height:90vh;display:flex;flex-direction:column;transform:translateY(24px);transition:transform .25s ease;box-shadow:0 -8px 40px rgba(0,0,0,.5)}
+.cart-overlay.open .cart-modal{transform:none}
+.cart-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 22px;border-bottom:1px solid var(--line)}
+.cart-header h2{font-size:20px}
+.close-btn{background:var(--gold-glow);border:none;color:var(--gold);width:36px;height:36px;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s ease,color .2s ease}
+.close-btn:hover{background:rgba(201,163,92,.3)}
+.close-btn svg{width:18px;height:18px}
+.cart-body{flex:1;overflow-y:auto;padding:20px 22px;display:flex;flex-direction:column;gap:14px;min-height:140px}
+.cart-empty{text-align:center;padding:36px 16px;color:var(--muted)}
+.cart-empty svg{width:52px;height:52px;color:var(--gold);opacity:.5;margin:0 auto 12px}
+.cart-item{display:flex;gap:14px;padding:14px;background:var(--panel);border:1px solid var(--gold-soft);border-radius:14px}
+.cart-item-img{width:84px;height:84px;flex-shrink:0;background:linear-gradient(135deg,#1c1916,#0e0c0b);border:1px solid var(--line);border-radius:10px;display:flex;align-items:center;justify-content:center;padding:6px}
+.cart-item-img svg{width:100%;height:auto}
+.cart-item-details{flex:1;display:flex;flex-direction:column;gap:4px;min-width:0}
+.cart-item-title{font-size:15px;color:var(--text);font-weight:600;line-height:1.3;font-family:inherit}
+.cart-item-desc{font-size:12.5px;color:var(--muted);line-height:1.4}
+.cart-item-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.cart-item-price{font-size:15px;color:var(--gold);font-weight:600;white-space:nowrap}
+.cart-item-remove{background:none;border:none;cursor:pointer;color:var(--muted);font-size:12.5px;font-family:inherit;padding:4px 0;transition:color .2s}
+.cart-item-remove:hover{color:#ff6b6b}
+.cart-footer{padding:18px 22px;border-top:1px solid var(--line);background:var(--panel);border-radius:0 0 var(--radius) var(--radius);display:flex;flex-direction:column;gap:14px}
+.cart-total-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px;color:var(--muted)}
+.cart-total-row strong{font-family:Georgia,serif;font-size:22px;color:var(--gold)}
+.cart-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cart-actions .btn{flex:1;min-width:170px}
+@media(max-width:640px){
+  .cart-overlay{padding:0;align-items:stretch}
+  .cart-modal{max-width:none;max-height:none;border-radius:0;border:none}
+  .cart-footer{border-radius:0}
+  .cart-item-img{width:70px;height:70px}
+}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <svg class="logo-mark" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M16 4l3 6h7l-5 4 2 7-7-4-7 4 2-7-5-4h7z" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>
+      R.M Mebel
+    </a>
+    <nav class="nav" aria-label="Основное меню">
+      <a href="#catalog">Каталог</a>
+      <a href="#adv">Преимущества</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <button class="cart-btn" id="cartLink" type="button" aria-label="Открыть корзину" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 6h15l-1.5 9H6z"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/></svg>
+        <span class="count empty" id="cartCounter" aria-hidden="true">0</span>
+      </button>
+      <a class="btn btn-wa btn-sm" href="https://wa.me/77002832225" target="_blank" rel="noopener">WhatsApp</a>
+      <button class="burger" id="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobilePanel"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+<div class="mobile-overlay" id="overlay"></div>
+<aside class="mobile-panel" id="mobilePanel" aria-hidden="true">
+  <a href="#catalog">Каталог</a>
+  <a href="#adv">Преимущества</a>
+  <a href="#process">Как мы работаем</a>
+  <a href="#faq">FAQ</a>
+  <a href="#contacts">Контакты</a>
+  <a class="btn btn-wa" href="https://wa.me/77002832225" target="_blank" rel="noopener">WhatsApp</a>
+</aside>
+
+<main id="top">
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="reveal">
+      <span class="overline">Астана • Собственное производство</span>
+      <h1>Кровати и диваны на заказ — от собственного производства</h1>
+      <p>Мягкая мебель R.M Mebel: кровати, диваны-кровати и детские раздвижные модели. Под ваши размеры, ткань и проект. Без посредников, с рассрочкой 0•0•12 и бесплатной доставкой по Астане.</p>
+      <div class="hero-btns">
+        <a class="btn btn-primary" href="#catalog">Смотреть каталог</a>
+        <a class="btn btn-outline" href="https://wa.me/77002832225?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%B7%D0%B0%D0%BA%D0%B0%D0%B7%D0%B0%D1%82%D1%8C%20%D0%BC%D0%B5%D0%B1%D0%B5%D0%BB%D1%8C." target="_blank" rel="noopener">Написать в WhatsApp</a>
+      </div>
+      <div class="badges">
+        <span class="badge">Собственное производство</span>
+        <span class="badge">Рассрочка 0•0•12</span>
+        <span class="badge">Доставка по Астане бесплатно</span>
+      </div>
+    </div>
+    <div class="hero-ill reveal">
+      <!-- ФОТО: заменить на реальное фото заказчика -->
+      <svg viewBox="0 0 520 340" fill="none" aria-hidden="true">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+        <rect width="520" height="340" rx="20" fill="url(#hg)"/>
+        <g stroke="#c9a35c" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="60" y="195" width="400" height="70" rx="10"/>
+          <rect x="60" y="135" width="400" height="62" rx="10"/>
+          <rect x="85" y="148" width="110" height="40" rx="8"/>
+          <rect x="215" y="148" width="110" height="40" rx="8"/>
+          <rect x="345" y="148" width="90" height="40" rx="8"/>
+          <line x1="60" y1="265" x2="60" y2="300"/>
+          <line x1="460" y1="265" x2="460" y2="300"/>
+          <line x1="120" y1="265" x2="120" y2="290"/>
+          <line x1="400" y1="265" x2="400" y2="290"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CATALOG ===== -->
+<section class="section" id="catalog">
+  <div class="container">
+    <span class="overline reveal">Каталог</span>
+    <h2 class="section-title reveal">Модели на заказ</h2>
+    <p class="section-sub reveal">Выберите модель — рассчитаем стоимость и сроки под ваши размеры.</p>
+    <div class="tabs reveal" id="catalogTabs" role="tablist" aria-label="Фильтр каталога">
+      <button class="tab active" type="button" role="tab" aria-selected="true" data-filter="all">Все</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="bed">Кровати</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="sofa">Диваны</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-filter="kids">Детские</button>
+    </div>
+    <div class="catalog-grid" id="catalogGrid">
+      <!-- Кровать с механизмом «Дельфин» -->
+      <article class="catalog-card reveal" data-cat="bed">
+        <div class="catalog-card-img">
+          <svg viewBox="0 0 200 140" fill="none" aria-hidden="true">
+            <defs><linearGradient id="cg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+            <rect width="200" height="140" rx="12" fill="url(#cg1)"/>
+            <g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="25" y="88" width="150" height="30" rx="6"/>
+              <rect x="25" y="62" width="150" height="28" rx="6"/>
+              <rect x="38" y="70" width="40" height="16" rx="4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="catalog-card-body">
+          <h3>Кровать с механизмом «Дельфин»</h3>
+          <ul class="catalog-card-specs"><li>Ортопедическое основание</li><li>Полноценный матрас</li></ul>
+          <button class="btn btn-primary btn-block add-to-cart" type="button" data-model="Кровать с механизмом «Дельфин»" data-desc="Ортопедическое основание · Полноценный матрас" data-price="185000" data-cat="bed">Добавить в корзину</button>
+        </div>
+      </article>
+
+      <!-- Диван-кровать «Дельфин» -->
+      <article class="catalog-card reveal" data-cat="sofa">
+        <div class="catalog-card-img">
+          <svg viewBox="0 0 200 140" fill="none" aria-hidden="true">
+            <defs><linearGradient id="cg2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+            <rect width="200" height="140" rx="12" fill="url(#cg2)"/>
+            <g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="20" y="78" width="160" height="34" rx="8"/>
+              <rect x="20" y="58" width="160" height="22" rx="6"/>
+              <rect x="28" y="62" width="50" height="14" rx="4"/>
+              <rect x="122" y="62" width="50" height="14" rx="4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="catalog-card-body">
+          <h3>Диван-кровать «Дельфин»</h3>
+          <ul class="catalog-card-specs"><li>Антивандальная ткань</li><li>Ткань на выбор</li></ul>
+          <button class="btn btn-primary btn-block add-to-cart" type="button" data-model="Диван-кровать «Дельфин»" data-desc="Антивандальная ткань · Ткань на выбор" data-price="165000" data-cat="sofa">Добавить в корзину</button>
+        </div>
+      </article>
+
+      <!-- Кровать Loft с подъёмным механизмом -->
+      <article class="catalog-card reveal" data-cat="bed">
+        <div class="catalog-card-img">
+          <svg viewBox="0 0 200 140" fill="none" aria-hidden="true">
+            <defs><linearGradient id="cg3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+            <rect width="200" height="140" rx="12" fill="url(#cg3)"/>
+            <g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="28" y="86" width="144" height="30" rx="6"/>
+              <rect x="28" y="60" width="144" height="28" rx="6"/>
+              <line x1="28" y1="116" x2="28" y2="132"/>
+              <line x1="172" y1="116" x2="172" y2="132"/>
+            </g>
+          </svg>
+        </div>
+        <div class="catalog-card-body">
+          <h3>Кровать Loft с подъёмным механизмом</h3>
+          <ul class="catalog-card-specs"><li>Подъёмное основание</li><li>Место для хранения</li></ul>
+          <button class="btn btn-primary btn-block add-to-cart" type="button" data-model="Кровать Loft с подъёмным механизмом" data-desc="Подъёмное основание · Место для хранения" data-price="210000" data-cat="bed">Добавить в корзину</button>
+        </div>
+      </article>
+
+      <!-- Кровать Loft на деревянных ножках -->
+      <article class="catalog-card reveal" data-cat="bed">
+        <div class="catalog-card-img">
+          <svg viewBox="0 0 200 140" fill="none" aria-hidden="true">
+            <defs><linearGradient id="cg4" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+            <rect width="200" height="140" rx="12" fill="url(#cg4)"/>
+            <g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="28" y="86" width="144" height="26" rx="6"/>
+              <rect x="28" y="60" width="144" height="28" rx="6"/>
+              <line x1="40" y1="112" x2="40" y2="132"/>
+              <line x1="160" y1="112" x2="160" y2="132"/>
+              <line x1="70" y1="112" x2="70" y2="128"/>
+              <line x1="130" y1="112" x2="130" y2="128"/>
+            </g>
+          </svg>
+        </div>
+        <div class="catalog-card-body">
+          <h3>Кровать Loft на деревянных ножках</h3>
+          <ul class="catalog-card-specs"><li>Лёгкий силуэт</li><li>Натуральные материалы</li></ul>
+          <button class="btn btn-primary btn-block add-to-cart" type="button" data-model="Кровать Loft на деревянных ножках" data-desc="Лёгкий силуэт · Натуральные материалы" data-price="195000" data-cat="bed">Добавить в корзину</button>
+        </div>
+      </article>
+
+      <!-- Детская раздвижная кровать «Венеция» -->
+      <article class="catalog-card reveal" data-cat="kids">
+        <div class="catalog-card-img">
+          <svg viewBox="0 0 200 140" fill="none" aria-hidden="true">
+            <defs><linearGradient id="cg5" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+            <rect width="200" height="140" rx="12" fill="url(#cg5)"/>
+            <g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="35" y="90" width="130" height="26" rx="6"/>
+              <rect x="35" y="68" width="130" height="24" rx="6"/>
+              <line x1="35" y1="116" x2="35" y2="132"/>
+              <line x1="165" y1="116" x2="165" y2="132"/>
+            </g>
+          </svg>
+        </div>
+        <div class="catalog-card-body">
+          <h3>Детская раздвижная кровать «Венеция»</h3>
+          <ul class="catalog-card-specs"><li>Металлический каркас</li><li>Ортопедическое основание</li></ul>
+          <button class="btn btn-primary btn-block add-to-cart" type="button" data-model="Детская раздвижная кровать «Венеция»" data-desc="Металлический каркас · Ортопедическое основание" data-price="145000" data-cat="kids">Добавить в корзину</button>
+        </div>
+      </article>
+
+      <!-- Дизайнерская кровать по вашему проекту -->
+      <article class="catalog-card reveal" data-cat="bed">
+        <div class="catalog-card-img">
+          <svg viewBox="0 0 200 140" fill="none" aria-hidden="true">
+            <defs><linearGradient id="cg6" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1c1916"/><stop offset="1" stop-color="#0e0c0b"/></linearGradient></defs>
+            <rect width="200" height="140" rx="12" fill="url(#cg6)"/>
+            <g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="30" y="84" width="140" height="32" rx="8"/>
+              <rect x="30" y="56" width="140" height="30" rx="8"/>
+              <path d="M30 56 Q100 40 170 56"/>
+            </g>
+          </svg>
+        </div>
+        <div class="catalog-card-body">
+          <h3>Дизайнерская кровать по вашему проекту</h3>
+          <ul class="catalog-card-specs"><li>Любые размеры</li><li>Любой дизайн</li></ul>
+          <button class="btn btn-primary btn-block add-to-cart" type="button" data-model="Дизайнерская кровать по вашему проекту" data-desc="Любые размеры · Любой дизайн" data-price="250000" data-cat="bed">Добавить в корзину</button>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ADVANTAGES ===== -->
+<section class="section" id="adv">
+  <div class="container">
+    <span class="overline reveal">Преимущества</span>
+    <h2 class="section-title reveal">Почему выбирают R.M Mebel</h2>
+    <p class="section-sub reveal">Собственное производство и честный подход к каждой модели.</p>
+    <div class="adv-grid">
+      <div class="adv reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 21h18M5 21V10l7-6 7 6v11M9 21v-6h6v6"/></svg>
+        <h3>Собственное производство</h3><p>Изготавливаем мебель сами, без посредников.</p>
+      </div>
+      <div class="adv reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+        <h3>Индивидуальные размеры и дизайн</h3><p>Подгоняем под вашу комнату и проект.</p>
+      </div>
+      <div class="adv reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M3 10h18"/></svg>
+        <h3>Ортопедические основания и матрасы</h3><p>Забота о здоровом сне.</p>
+      </div>
+      <div class="adv reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l3 7h7l-6 4 2 7-6-4-6 4 2-7-6-4h7z"/></svg>
+        <h3>Антивандальные и экологичные ткани</h3><p>Безопасные материалы без запаха.</p>
+      </div>
+      <div class="adv reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <h3>Рассрочка 0•0•12</h3><p>0% предоплаты, 0% переплаты, 12 месяцев.</p>
+      </div>
+      <div class="adv reveal">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h18M12 3l9 9-9 9"/></svg>
+        <h3>Бесплатная доставка по Астане</h3><p>Привезём и поднимем бесплатно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== PROCESS ===== -->
+<section class="section" id="process">
+  <div class="container">
+    <span class="overline reveal">Производство</span>
+    <h2 class="section-title reveal">Как мы работаем</h2>
+    <p class="section-sub reveal">Четыре шага от заявки до готовой мебели.</p>
+    <div class="steps">
+      <div class="step reveal"><div class="step-num">01</div><h3>Заявка в WhatsApp</h3><p>Напишите нам, опишите задачу.</p></div>
+      <div class="step reveal"><div class="step-num">02</div><h3>Подбор модели, размеров и ткани</h3><p>Поможем выбрать и согласуем детали.</p></div>
+      <div class="step reveal"><div class="step-num">03</div><h3>Изготовление на производстве</h3><p>Соберём мебель на нашем цеху.</p></div>
+      <div class="step reveal"><div class="step-num">04</div><h3>Бесплатная доставка по Астане</h3><p>Привезём и установим.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INSTAGRAM ===== -->
+<section class="section" id="instagram">
+  <div class="container">
+    <span class="overline reveal">Instagram</span>
+    <h2 class="section-title reveal">Мы в Instagram</h2>
+    <p class="section-sub reveal">Новые модели и процесс производства — @r.m_mebel, более 8 700 подписчиков.</p>
+    <div class="ig-grid">
+      <a class="ig-tile reveal" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener" aria-label="Instagram R.M Mebel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>
+      </a>
+      <a class="ig-tile reveal" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener" aria-label="Instagram R.M Mebel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+      </a>
+      <a class="ig-tile reveal" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener" aria-label="Instagram R.M Mebel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M8 12h8M12 8v8"/></svg>
+      </a>
+      <a class="ig-tile reveal" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener" aria-label="Instagram R.M Mebel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/></svg>
+      </a>
+      <a class="ig-tile reveal" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener" aria-label="Instagram R.M Mebel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M7 12l3 3 7-7"/></svg>
+      </a>
+      <a class="ig-tile reveal" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener" aria-label="Instagram R.M Mebel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="3" fill="currentColor" opacity=".25"/></svg>
+      </a>
+    </div>
+    <div class="ig-cta"><a class="btn btn-outline" href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener">Подписаться</a></div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="section" id="faq">
+  <div class="container">
+    <span class="overline reveal">FAQ</span>
+    <h2 class="section-title reveal">Вопросы и ответы</h2>
+    <div class="faq reveal">
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Можно по моим размерам и проекту? <span aria-hidden="true">+</span></button>
+        <div class="faq-a">Да, дизайнерские модели изготавливаем под заказ по вашим размерам и проекту.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Что значит рассрочка 0•0•12? <span aria-hidden="true">+</span></button>
+        <div class="faq-a">0% предоплаты, 0% переплаты, 12 месяцев.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Доставка платная? <span aria-hidden="true">+</span></button>
+        <div class="faq-a">По Астане доставка бесплатная.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" type="button" aria-expanded="false">Сколько стоит и сколько ждать? <span aria-hidden="true">+</span></button>
+        <div class="faq-a">Зависит от модели, размера и ткани — напишите в WhatsApp, рассчитаем.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONTACTS ===== -->
+<section class="section" id="contacts">
+  <div class="container">
+    <span class="overline reveal">Контакты</span>
+    <h2 class="section-title reveal">Связаться с нами</h2>
+    <div class="contacts-grid">
+      <div class="contact-card reveal">
+        <h3>R.M Mebel</h3>
+        <div class="contact-row">Адрес: г. Астана, ул. Балкантау, 177 <!-- подтвердить адрес у заказчика --></div>
+        <div class="contact-row">Тел.: <a href="tel:+77002832225">+7 700 283 22 25</a></div>
+        <div class="contact-row">WhatsApp: <a href="https://wa.me/77002832225" target="_blank" rel="noopener">написать</a></div>
+        <div class="contact-row">Instagram: <a href="https://www.instagram.com/r.m_mebel" target="_blank" rel="noopener">@r.m_mebel</a></div>
+      </div>
+      <div class="map-placeholder reveal">
+        <!-- заменить на 2GIS/Google карту -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:48px;height:48px" aria-hidden="true"><path d="M12 21s-7-6.5-7-11a7 7 0 1 1 14 0c0 4.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        <span>Карта появится здесь</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="container footer-grid">
+    <div class="logo">R.M Mebel</div>
+    <div class="footer-links">
+      <a href="#catalog">Каталог</a>
+      <a href="#adv">Преимущества</a>
+      <a href="#process">Как мы работаем</a>
+      <a href="#faq">FAQ</a>
+      <a href="#contacts">Контакты</a>
+    </div>
+    <div class="footer-copy">© 2026 R.M Mebel · Астана</div>
+  </div>
+</footer>
+
+<!-- ===== CART ===== -->
+<div class="cart-overlay" id="cartOverlay" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+  <div class="cart-modal" id="cartModal">
+    <div class="cart-header">
+      <h2 id="cartTitle">Корзина</h2>
+      <button class="close-btn" id="closeCart" type="button" aria-label="Закрыть корзину">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <div class="cart-body" id="cartBody"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row"><span>Итого</span><strong id="cartTotal">0 ₸</strong></div>
+      <div class="cart-actions">
+        <button class="btn btn-primary" id="cartCheckout" type="button">Оформить в WhatsApp</button>
+        <button class="btn btn-outline" id="cartContinue" type="button">Продолжить покупки</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</main>
+
+<a class="fab" href="https://wa.me/77002832225" target="_blank" rel="noopener" aria-label="Написать в WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+(function(){
+  'use strict';
+
+  var WA_NUMBER = '77002832225';
+
+  /* ---------- Mobile menu ---------- */
+  var burger = document.getElementById('burger');
+  var panel = document.getElementById('mobilePanel');
+  var menuOverlay = document.getElementById('overlay');
+
+  function openMenu(){
+    panel.classList.add('open');
+    menuOverlay.classList.add('open');
+    burger.setAttribute('aria-expanded','true');
+    panel.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeMenu(){
+    panel.classList.remove('open');
+    menuOverlay.classList.remove('open');
+    burger.setAttribute('aria-expanded','false');
+    panel.setAttribute('aria-hidden','true');
+    if(!cartOverlay.classList.contains('open')){
+      document.body.style.overflow = '';
+    }
+  }
+  burger.addEventListener('click', function(){
+    panel.classList.contains('open') ? closeMenu() : openMenu();
+  });
+  menuOverlay.addEventListener('click', closeMenu);
+  panel.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMenu);
+  });
+
+  /* ---------- Catalog filter ---------- */
+  var tabs = document.querySelectorAll('.tab');
+  var cards = document.querySelectorAll('#catalogGrid .catalog-card');
+
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        t.classList.remove('active');
+        t.setAttribute('aria-selected','false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected','true');
+
+      var filter = tab.dataset.filter;
+      cards.forEach(function(card){
+        var show = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = show ? '' : 'none';
+        if(show){ card.classList.add('in'); }
+      });
+    });
+  });
+
+  /* ---------- FAQ ---------- */
+  document.querySelectorAll('.faq-q').forEach(function(q){
+    q.addEventListener('click', function(){
+      var item = q.closest('.faq-item');
+      var wasOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item').forEach(function(i){
+        i.classList.remove('open');
+        i.querySelector('.faq-q').setAttribute('aria-expanded','false');
+      });
+      if(!wasOpen){
+        item.classList.add('open');
+        q.setAttribute('aria-expanded','true');
+      }
+    });
+  });
+
+  /* ---------- Reveal on scroll ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('in');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  /* ---------- Cart ---------- */
+  var cart = [];
+  var cartOverlay = document.getElementById('cartOverlay');
+  var closeCartBtn = document.getElementById('closeCart');
+  var cartBody = document.getElementById('cartBody');
+  var cartCounter = document.getElementById('cartCounter');
+  var cartTotal = document.getElementById('cartTotal');
+  var cartCheckout = document.getElementById('cartCheckout');
+  var cartContinue = document.getElementById('cartContinue');
+  var cartLink = document.getElementById('cartLink');
+  var lastFocused = null;
+
+  function formatPrice(value){
+    return Number(value).toLocaleString('ru-RU') + ' ₸';
+  }
+
+  function cartSum(){
+    return cart.reduce(function(sum, item){ return sum + item.price; }, 0);
+  }
+
+  function updateCounter(){
+    cartCounter.textContent = cart.length;
+    cartCounter.classList.toggle('empty', cart.length === 0);
+  }
+
+  function removeItem(id){
+    cart = cart.filter(function(item){ return item.id !== id; });
+    renderCart();
+    updateCounter();
+  }
+
+  function renderCart(){
+    cartBody.innerHTML = '';
+
+    if(cart.length === 0){
+      var empty = document.createElement('div');
+      empty.className = 'cart-empty';
+      empty.innerHTML =
+        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">' +
+        '<path d="M6 6h15l-1.5 9H6z"/><path d="M6 6L5 3H2"/><circle cx="9" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/>' +
+        '</svg><p>Корзина пуста</p>';
+      cartBody.appendChild(empty);
+      cartTotal.textContent = formatPrice(0);
+      return;
+    }
+
+    cart.forEach(function(item){
+      var row = document.createElement('div');
+      row.className = 'cart-item';
+
+      var img = document.createElement('div');
+      img.className = 'cart-item-img';
+      img.innerHTML =
+        '<svg viewBox="0 0 200 140" fill="none" aria-hidden="true">' +
+        '<rect width="200" height="140" rx="12" fill="#161311"/>' +
+        '<g stroke="#c9a35c" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">' +
+        '<rect x="25" y="88" width="150" height="30" rx="6"/>' +
+        '<rect x="25" y="62" width="150" height="28" rx="6"/>' +
+        '<rect x="38" y="70" width="40" height="16" rx="4"/>' +
+        '</g></svg>';
+
+      var details = document.createElement('div');
+      details.className = 'cart-item-details';
+
+      var title = document.createElement('div');
+      title.className = 'cart-item-title';
+      title.textContent = item.model;
+
+      var desc = document.createElement('div');
+      desc.className = 'cart-item-desc';
+      desc.textContent = item.desc || 'На заказ';
+
+      var footer = document.createElement('div');
+      footer.className = 'cart-item-footer';
+
+      var price = document.createElement('span');
+      price.className = 'cart-item-price';
+      price.textContent = formatPrice(item.price);
+
+      var remove = document.createElement('button');
+      remove.type = 'button';
+      remove.className = 'cart-item-remove';
+      remove.textContent = 'Удалить';
+      remove.setAttribute('aria-label', 'Удалить ' + item.model);
+      remove.addEventListener('click', function(){ removeItem(item.id); });
+
+      footer.appendChild(price);
+      footer.appendChild(remove);
+      details.appendChild(title);
+      details.appendChild(desc);
+      details.appendChild(footer);
+
+      row.appendChild(img);
+      row.appendChild(details);
+      cartBody.appendChild(row);
+    });
+
+    cartTotal.textContent = formatPrice(cartSum());
+  }
+
+  function openCart(){
+    lastFocused = document.activeElement;
+    cartOverlay.classList.add('open');
+    cartOverlay.setAttribute('aria-hidden','false');
+    document.body.style.overflow = 'hidden';
+    closeCartBtn.focus();
+  }
+
+  function closeCart(){
+    cartOverlay.classList.remove('open');
+    cartOverlay.setAttribute('aria-hidden','true');
+    if(!panel.classList.contains('open')){
+      document.body.style.overflow = '';
+    }
+    if(lastFocused && lastFocused.focus){ lastFocused.focus(); }
+  }
+
+  cartLink.addEventListener('click', openCart);
+  closeCartBtn.addEventListener('click', closeCart);
+  cartContinue.addEventListener('click', closeCart);
+  cartOverlay.addEventListener('click', function(e){
+    if(e.target === cartOverlay){ closeCart(); }
+  });
+  document.addEventListener('keydown', function(e){
+    if(e.key !== 'Escape'){ return; }
+    if(cartOverlay.classList.contains('open')){ closeCart(); }
+    else if(panel.classList.contains('open')){ closeMenu(); }
+  });
+
+  document.querySelectorAll('.add-to-cart').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      cart.push({
+        id: Date.now() + Math.random(),
+        model: btn.dataset.model,
+        desc: btn.dataset.desc || '',
+        price: parseInt(btn.dataset.price, 10) || 0
+      });
+      renderCart();
+      updateCounter();
+      openCart();
+    });
+  });
+
+  cartCheckout.addEventListener('click', function(){
+    if(cart.length === 0){ return; }
+    var lines = ['Здравствуйте! Хочу оформить заказ:', ''];
+    cart.forEach(function(item){
+      lines.push('• ' + item.model + ' — ' + formatPrice(item.price));
+    });
+    lines.push('');
+    lines.push('Итого: ' + formatPrice(cartSum()));
+    lines.push('');
+    lines.push('Прошу связаться со мной для уточнения деталей.');
+    window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(lines.join('\n')), '_blank', 'noopener');
+  });
+
+  renderCart();
+  updateCounter();
+})();
+</script>
+</body>
+</html>
